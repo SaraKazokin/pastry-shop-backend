@@ -1,10 +1,6 @@
 import Joi from 'joi';
 
 export const createOrderSchema = Joi.object({
-    userId: Joi.string().hex().length(24).required().messages({
-        'string.length': 'מזהה משתמש חייב להיות בפורמט תקין',
-        'any.required': 'מזהה משתמש הוא שדה חובה'
-    }),
     items: Joi.array().items(
         Joi.object({
             productId: Joi.string().hex().length(24).required(),
@@ -36,7 +32,6 @@ export const createOrderSchema = Joi.object({
 });
 
 export const updateOrderSchema = Joi.object({
-    userId: Joi.string().hex().length(24),
     items: Joi.array().items(
         Joi.object({
             productId: Joi.string().hex().length(24).required(),

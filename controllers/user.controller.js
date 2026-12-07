@@ -1,6 +1,6 @@
-import User from '../models/user.model.js';
+import { User } from '../models/user.model.js';
 import AppError from "../utils/AppError.js";
-import GenerateToken from '../utils/jwt.js';
+import { generateToken } from '../utils/jwt.js';
 
 export const getUsers = async (req, res) => {
     const users = await User.find().select('-password');

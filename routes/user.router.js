@@ -8,21 +8,22 @@ import {
     deleteUser
 } from '../controllers/user.controller.js';
 
+import { authenticate, authorize } from '../middlewares/auth.middleware.js';
 import validate from '../middlewares/validation.middleware.js';
-import { createUserSchema, updateUserSchema } from '../schemas/user.schema.js';
+import { createUserSchema, loginSchema, updateUserSchema } from '../schemas/user.schema.js';
 
 const router = express.Router();
 
 router.route('/')
-    .get(getUsers)
+    .get(authenticate, authorize('admin'), getUsers)
     .post(validate(createUserSchema), createUser);
 
 router.route('/login')
-    .post(login);
+    .post(validate(loginSchema), login);
 
 router.route('/:id')
-    .get(getUserById)
-    .put(validate(updateUserSchema), updateUser)
-    .delete(deleteUser);
+    .get(authenticate, getUserById)
+    .put(authenticate, validate(updateUserSchema), updateUser)
+    .delete(authenticate, authorize('admin'), deleteUser);
 
 export default router;

@@ -18,11 +18,13 @@ export const createUserSchema = Joi.object({
     phone: Joi.string().required().messages({
         'string.empty': 'מספר טלפון לא יכול להיות ריק',
         'any.required': 'מספר טלפון הוא שדה חובה'
-    }),
-    role: Joi.string().valid('customer', 'baker', 'admin').optional().messages({
-        'any.only': 'התפקיד חייב להיות אחד מהבאים: customer, baker, admin'
     })
 }).rename('fullname', 'fullName', { ignoreUndefined: true });
+
+export const loginSchema = Joi.object({
+  email: Joi.string().email().required(),
+  password: Joi.string().required()
+});
 
 export const updateUserSchema = Joi.object({
     fullName: Joi.string(),
@@ -32,8 +34,7 @@ export const updateUserSchema = Joi.object({
     password: Joi.string().min(8).messages({
         'string.min': 'הסיסמה חייבת להכיל לפחות 8 תווים'
     }),
-    phone: Joi.string(),
-    role: Joi.string().valid('customer', 'baker', 'admin')
+    phone: Joi.string()
 }).rename('fullname', 'fullName', { ignoreUndefined: true }).min(1).messages({
     'object.min': 'יש לספק לפחות שדה אחד לעדכון'
 });
