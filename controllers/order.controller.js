@@ -16,11 +16,19 @@ export const getOrderById = async (req, res) => {
     if (!order) {
         throw new AppError('Order not found', 404);
     }
+
+    if (order.userId._id.toString() !== req.user.id && req.user.role !== 'admin') {
+        throw new AppError('Forbidden. You do not have permission to access this order.', 403);
+    }
+    
     res.status(200).json(order);
 };
 
 export const createOrder = async (req, res) => {
-    const order = new Order(req.body);
+    const order = new Order({
+        ...req.body,
+        userId: req.user.id
+    });
     await order.save();
     res.status(201).json(order);
 };

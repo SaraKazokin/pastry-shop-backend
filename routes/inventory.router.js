@@ -7,18 +7,21 @@ import {
   deleteInventoryItem
 } from "../controllers/inventory.controller.js";
 
+import { authenticate, authorize } from '../middlewares/auth.middleware.js';
 import validate from '../middlewares/validation.middleware.js';
 import { createInventorySchema, updateInventorySchema } from '../schemas/inventory.schema.js';
 
 const router = express.Router();
 
+router.use(authenticate);
+
 router.route('/')
-    .get(getInventory)
+    .get(authorize('admin'), getInventory)
     .post(validate(createInventorySchema), createInventoryItem);
 
 router.route('/:id')
     .get(getInventoryItemById)
-    .put(validate(updateInventorySchema), updateInventoryItem)
-    .delete(deleteInventoryItem);
+    .put(authorize('admin'), validate(updateInventorySchema), updateInventoryItem)
+    .delete(authorize('admin'), deleteInventoryItem);
 
 export default router;

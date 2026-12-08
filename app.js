@@ -5,7 +5,8 @@ import userRoutes from './routes/user.router.js';
 import orderRoutes from './routes/order.router.js';
 import inventoryRoutes from './routes/inventory.router.js';
 import reviewRoutes from './routes/review.router.js';
-import errorHandler from './middlewares/error.middlewares.js';
+import errorHandler from './middlewares/error.middleware.js';
+import { env } from './config/env.js';
 
 connectDB();
 
@@ -26,7 +27,11 @@ app.get('/', (req, res) => {
   res.send('Pastry shop API is running...');
 });
 
-const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+const PORT = env.port || 5000;
+if (env.nodeEnv !== 'test') {
+  app.listen(env.port, () => {
+    console.log(`Server running in ${env.nodeEnv}`); 
+  });
+}
+
+export default app;
