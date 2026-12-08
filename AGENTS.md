@@ -24,3 +24,9 @@ AI agents (like Copilot/Gemini) should strictly follow these rules when generati
   - Formatting: `feature/name-of-feature`, `bugfix/issue`, `refactor/what-changed`.
 - **Pull Requests (PR):** All code must be merged into `main` via a PR.
 - **Code Review:** Every PR requires at least 1 approval from a team member before merging.
+
+## 5. Testing Rules
+- Whenever creating or updating a function, middleware, schema, or endpoint, write or update relevant unit/integration tests in the `tests/` directory.
+- Always run `npm test` after making code changes.
+- **Never commit** if any test fails. Fix all failing tests before committing.
+- Cover edge cases (invalid inputs, missing fields, unauthorized/forbidden access, non-existent IDs).

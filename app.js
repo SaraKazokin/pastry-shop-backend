@@ -28,6 +28,10 @@ app.get('/', (req, res) => {
 });
 
 const PORT = env.port || 5000;
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+if (env.nodeEnv !== 'test') {
+  app.listen(env.port, () => {
+    console.log(`Server running in ${env.nodeEnv}`); 
+  });
+}
+
+export default app;
